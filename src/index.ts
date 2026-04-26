@@ -1,6 +1,18 @@
 import { Hono } from 'hono'
+import { Hono } from 'hono';
+import userRoutes from './routes/user.routes';
+import postRoutes from './routes/post.routes';
+import commentRoutes from './routes/comment.routes';
 
-const app = new Hono()
+const app = new Hono() 
+
+
+
+// Modular routing integration [cite: 60]
+app.route('/users', userRoutes);
+app.route('/posts', postRoutes);
+app.route('/comments', commentRoutes);
+
 
 app.get('/', (c) => {
   return c.text('Hello Hono!')
@@ -83,7 +95,7 @@ app.post('/signin', async (c) => {
   // Check if the user exists [cite: 53]
   const user = users.find((u) => u.email === email)
 
-  // Validate password and return error if invalid [cite: 54, 56]
+  // Validate password and return error if invalid [cite: 54, 56] , 401 for unauthorized
   if (!user || user.password !== password) {
     return c.json({ error: 'Invalid credentials' }, 401)
   }
