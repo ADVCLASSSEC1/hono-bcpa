@@ -1,5 +1,6 @@
 {
   "compilerOptions": {
+<<<<<<< HEAD
     "target": "ES2022",
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
@@ -11,3 +12,10 @@
   },
   "include": ["src"]
 }
+=======
+    "strict": true,
+    "jsx": "react-jsx",
+    "jsxImportSource": "hono/jsx"
+  }
+}
+>>>>>>> 562ce44d9cbe5b57222946c1c142b40b810d9688

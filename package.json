@@ -1,4 +1,5 @@
 {
+<<<<<<< HEAD
   "name": "rest-api",
   "version": "1.0.0",
   "description": "Modular REST API with Hono",
@@ -25,3 +26,16 @@
     "typescript": "^6.0.3"
   }
 }
+=======
+  "name": "hono-bcpa",
+  "scripts": {
+    "dev": "bun run --hot src/index.ts"
+  },
+  "dependencies": {
+    "hono": "^4.12.12"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  }
+}
+>>>>>>> 562ce44d9cbe5b57222946c1c142b40b810d9688
