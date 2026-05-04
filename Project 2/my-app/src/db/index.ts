@@ -1,11 +1,7 @@
-import "dotenv/config"
-import { createClient } from "@libsql/client"
-import { drizzle } from "drizzle-orm/libsql"
+import { drizzle } from "drizzle-orm/bun-sqlite"
+import { Database } from "bun:sqlite"
+import * as schema from "./schema"
 
-const dbUrl = process.env.DB_FILE_NAME
-if (!dbUrl) {
-  throw new Error("Missing DB_FILE_NAME environment variable")
-}
+const sqlite = new Database("app.db")
 
-const client = createClient({ url: dbUrl })
-export const db = drizzle({ client })
+export const db = drizzle(sqlite, { schema })

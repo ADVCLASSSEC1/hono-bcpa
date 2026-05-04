@@ -6,13 +6,13 @@ export const createComment = async (data: {
   content: string
   postId: number
 }) => {
-  return db.insert(comments).values(data).returning()
+  return await db.insert(comments).values(data).returning()
 }
 
 export const getComments = async () => {
-  return db.select().from(comments)
+  return await db.select().from(comments)
 }
 
 export const getCommentsByPost = async (postId: number) => {
-  return db.select().from(comments).where(eq(comments.postId, postId))
+  return await db.select().from(comments).where(eq(comments.postId, postId))
 }

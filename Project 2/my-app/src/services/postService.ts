@@ -7,13 +7,13 @@ export const createPost = async (data: {
   content: string
   userId: number
 }) => {
-  return db.insert(posts).values(data).returning()
+  return await db.insert(posts).values(data).returning()
 }
 
 export const getPosts = async () => {
-  return db.select().from(posts)
+  return await db.select().from(posts)
 }
 
 export const getPostsByUser = async (userId: number) => {
-  return db.select().from(posts).where(eq(posts.userId, userId))
+  return await db.select().from(posts).where(eq(posts.userId, userId))
 }

@@ -1,16 +1,12 @@
-import { Hono } from 'hono'
-import 'dotenv/config';
-import { drizzle } from 'drizzle-orm/libsql';
-import { createClient } from '@libsql/client';
-
-const client = createClient({ url: process.env.DB_FILE_NAME! });
-const db = drizzle({ client });
-
+import { Hono } from "hono"
+import usersRoute from "./routes/users"
+import postsRoute from "./routes/posts"
+import commentsRoute from "./routes/comments"
 
 const app = new Hono()
 
-app.get('/', (c) => {
-  return c.text('Hello Hono!')
-})
+app.route("/users", usersRoute)
+app.route("/posts", postsRoute)
+app.route("/comments", commentsRoute)
 
 export default app
