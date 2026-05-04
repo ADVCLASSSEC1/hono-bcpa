@@ -1,0 +1,16 @@
+{
+  "name": "my-app",
+  "scripts": {
+    "dev": "bun run --hot src/index.ts"
+  },
+  "dependencies": {
+    "hono": "^4.12.16",
+    "dotenv": "^16.1.4",
+    "@libsql/client": "^0.3.0",
+    "drizzle-orm": "^0.43.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/node": "latest"
+  }
+}
