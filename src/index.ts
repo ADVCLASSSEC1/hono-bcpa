@@ -1,9 +1,13 @@
-import { Hono } from 'hono'
+import { Hono } from 'hono';
 
-const app = new Hono()
+import { commentRoutes } from './routes/comment.routes';
+import { postRoutes } from './routes/post.routes';
+import { userRoutes } from './routes/user.routes';
 
-app.get('/', (c) => {
-  return c.text('Hello Hono!')
-})
+const app = new Hono();
 
-export default app
+app.route('/', userRoutes);
+app.route('/', postRoutes);
+app.route('/', commentRoutes);
+
+export default app;
